@@ -123,7 +123,7 @@
         { match.initial_title = "Picture-in-Picture"; float = true; pin = true; focus_on_activate = false; }
       ];
       layer_rule = [
-        { match.namespace = "rofi|swaync-notification-window|wleave|quickshell"; blur = true; ignore_alpha = 0; }
+        { match.namespace = "rofi|swaync-notification-window|wleave|quickshell-clipboard-manager"; blur = true; ignore_alpha = 0; }
         { match.namespace = "selection"; no_anim = true; }
       ];
 

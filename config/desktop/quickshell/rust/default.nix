@@ -34,7 +34,7 @@ pkgs.stdenv.mkDerivation rec {
     )
     libGL
     corrosion
-    openssl_4_0
+    openssl_4_1
     onnxruntime
   ];
 

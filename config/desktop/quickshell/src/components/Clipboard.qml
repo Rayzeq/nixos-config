@@ -5,16 +5,16 @@ import QtQuick.Layouts
 import QtQuick.Controls
 
 import Quickshell
-import Quickshell.Io
+import Quickshell.Wayland
 import Quickshell.Hyprland
+import org.kde.kirigami as Kirigami
 
-import org.kde.kirigami 2.20 as Kirigami
 import RustExtensions
-
 import ".."
 
 PanelWindow {
-    aboveWindows: true
+    WlrLayershell.layer: WlrLayer.Overlay
+    WlrLayershell.namespace: "quickshell-clipboard-manager"
     exclusionMode: ExclusionMode.Ignore
     focusable: true
 
