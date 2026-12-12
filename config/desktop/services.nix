@@ -1,6 +1,8 @@
 {
-  system.services.upower.enable = true;
-  system.services.power-profiles-daemon.enable = true;
+  system.services = {
+    upower.enable = true;
+    power-profiles-daemon.enable = true;
+  };
   hm.services = {
     playerctld.enable = true;
     poweralertd.enable = true;

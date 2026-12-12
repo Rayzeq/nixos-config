@@ -14,9 +14,6 @@
   # Firmware updates
   services.fwupd.enable = true;
 
-  hardware.bluetooth.enable = true;
-  hardware.bluetooth.powerOnBoot = true;
-
   zramSwap.enable = true;
 
   # Set your time zone.
@@ -78,7 +75,6 @@
   ];
 
   programs.kdeconnect.enable = true;
-  services.ratbagd.enable = true;
 
   systemd.coredump.settings.Coredump.Storage = "none";
 }
