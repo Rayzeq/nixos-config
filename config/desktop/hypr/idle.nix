@@ -6,7 +6,7 @@
     events = {
       lock = "${pkgs.quickshell}/bin/quickshell -c shell ipc call shell lock && ${pkgs.quickshell}/bin/quickshell -c shell ipc wait shell lockSecure";
       before-sleep = "${pkgs.systemd}/bin/loginctl lock-session";
-      after-sleep = "${pkgs.hyprland}/bin/hyprctl dispatch dpms on";
+      after-sleep = "${pkgs.hyprland}/bin/hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
     };
     listeners = [
       {
@@ -25,8 +25,8 @@
       }
       {
         timeout = 360; # 6 minutes
-        on-timeout = "${pkgs.hyprland}/bin/hyprctl dispatch dpms off";
-        on-resume = "${pkgs.hyprland}/bin/hyprctl dispatch dpms on";
+        on-timeout = "${pkgs.hyprland}/bin/hyprctl dispatch 'hl.dsp.dpms({ action = \"off\" })'";
+        on-resume = "${pkgs.hyprland}/bin/hyprctl dispatch 'hl.dsp.dpms({ action = \"on\" })'";
       }
       {
         timeout = 1200; # 20 minutes
