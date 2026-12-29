@@ -84,7 +84,7 @@ in
         postPatch = lib.concatStringsSep "\n" (
           [ (oldAttrs.postPatch or "") "mkdir -p src/userplugins" ] ++ (
             map
-              (plugin: "cp ${plugin} src/userplugins/")
+              (plugin: "cp -r ${plugin} src/userplugins/")
               cfg.vencord.customPlugins
           )
         );
