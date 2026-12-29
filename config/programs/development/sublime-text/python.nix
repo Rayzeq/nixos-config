@@ -18,6 +18,8 @@
             ignore = [
               # Ignore missing copyright notice
               "CPY"
+              # Ignore missing docstring
+              "D"
             ];
           };
           format.nested-string-quote-style = "preferred";
