@@ -68,9 +68,8 @@ in
       inherit (cfg) splash;
       wallpaper = map
         (wallpaper: {
-          inherit (wallpaper) monitor path;
+          inherit (wallpaper) monitor path timeout;
           fit_mode = wallpaper.fit-mode;
-          timeout = wallpaper.timeout;
         })
         cfg.wallpapers;
     };

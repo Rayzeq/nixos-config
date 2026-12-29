@@ -7,7 +7,7 @@ let
 in
 {
   options.pam.u2f = {
-    enable = pamOptions.u2f.enable;
+    inherit (pamOptions.u2f) enable;
 
     cue = (pamOptions.u2f.settings.type.getSubOptions { }).cue;
     keys = mkOption {
@@ -21,7 +21,7 @@ in
 
   config = mkIf cfg.u2f.enable {
     system.security.pam.u2f = {
-      enable = cfg.u2f.enable;
+      inherit (cfg.u2f) enable;
 
       settings.cue = cfg.u2f.cue;
     };

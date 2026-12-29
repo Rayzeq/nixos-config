@@ -37,13 +37,13 @@ let
   };
   primitive =
     with types;
-    (oneOf [
+    oneOf [
       str
       int
       bool
       rasiLiteral
-    ]);
-  configType = with types; (either (attrsOf (either primitive (listOf primitive))) str);
+    ];
+  configType = with types; either (attrsOf (either primitive (listOf primitive))) str;
 
   mkValueString =
     value:
@@ -97,11 +97,11 @@ let
     );
 
   themeName =
-    if (cfgRofi.theme == null) then
+    if cfgRofi.theme == null then
       null
-    else if (isString cfgRofi.theme) then
+    else if isString cfgRofi.theme then
       cfgRofi.theme
-    else if (isAttrs cfgRofi.theme) then
+    else if isAttrs cfgRofi.theme then
       "custom"
     else
       lib.removeSuffix ".rasi" (baseNameOf cfgRofi.theme);
@@ -176,7 +176,7 @@ in
     hm.xdg.configFile = (concatMapAttrs
       (name: value: {
         "rofi/${name}.rasi".text = (optionalString (value.show != "dmenu")
-          (toRasi { configuration = (removeAttrs value [ "show" ]); })
+          (toRasi { configuration = removeAttrs value [ "show" ]; })
         ) + (optionalString (themeName != null) (toRasi {
           "@theme" = themeName;
         }));

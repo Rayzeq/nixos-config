@@ -77,8 +77,8 @@ in
       inherit (cfg) enable package;
       settings = {
         inherit (cfg.settings) monitor window_rule layer_rule gesture device animation;
-        config = (removeAttrs cfg.settings [ "monitor" "bind" "window_rule" "layer_rule" "gesture" "device" "animation" ]);
-        bind = map (bind: { _args = [ (lib.elemAt bind 0) (lib.generators.mkLuaInline (lib.elemAt bind 1)) ] ++ (if lib.length bind == 3 then [ (lib.elemAt bind 2) ] else [ ]); }) cfg.settings.bind;
+        config = removeAttrs cfg.settings [ "monitor" "bind" "window_rule" "layer_rule" "gesture" "device" "animation" ];
+        bind = map (bind: { _args = [ (lib.elemAt bind 0) (lib.generators.mkLuaInline (lib.elemAt bind 1)) ] ++ (lib.optionals (lib.length bind == 3) [ (lib.elemAt bind 2) ]); }) cfg.settings.bind;
       };
     } // (lib.optionalAttrs cfg.withUWSM { systemd.enable = false; });
   };

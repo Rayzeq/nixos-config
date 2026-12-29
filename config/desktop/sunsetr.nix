@@ -3,7 +3,6 @@
     enable = true;
 
     night.gamma = 80;
-    latitude = config.globals.latitude;
-    longitude = config.globals.longitude;
+    inherit (config.globals) latitude longitude;
   };
 }

@@ -1,6 +1,6 @@
 { config, ... }:
 let
-  background = config.globals.theme.overlay.background;
+  inherit (config.globals.theme.overlay) background;
 in
 {
   swaync = {

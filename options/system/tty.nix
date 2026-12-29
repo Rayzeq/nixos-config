@@ -1,6 +1,6 @@
 { nixpkgs, lib, pkgs, config, ... }:
 let
-  inherit (lib) mkOption mkIf types;
+  inherit (lib) mkIf;
   cfg = config.tty;
 
   consoleOptions = lib.getOptions "${nixpkgs}/nixos/modules/config/console.nix";
@@ -8,12 +8,7 @@ in
 {
   options.tty = {
     keymap = consoleOptions.keyMap;
-    enableNumlock = mkOption {
-      type = types.bool;
-      default = false;
-      example = true;
-      description = "Whether to enable the num lock key by default on TTYs.";
-    };
+    enableNumlock = lib.mkEnableOption "the num lock key by default on TTYs";
   };
 
   config.system = {

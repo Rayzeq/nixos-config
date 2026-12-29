@@ -40,7 +40,7 @@ in
     package = mkPackageOption pkgs "sublime-merge" { };
 
     settings = mkOption {
-      type = jsonFormat.type;
+      inherit (jsonFormat) type;
       default = { };
       description = ''
         Sublime Merge's user settings.

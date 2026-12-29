@@ -4,7 +4,7 @@ let
     name = "deferMerge";
     description = "do not perform any merging. juste uses mkMerge";
     descriptionClass = "";
-    merge = loc: defs: lib.mkMerge (map (def: def.value) defs);
+    merge = _loc: defs: lib.mkMerge (map (def: def.value) defs);
   };
   recursiveMerge = lib.mkOptionType rec {
     name = "recursiveMerge";
@@ -29,7 +29,7 @@ let
             builtins.concatMap
               (def:
                 if lib.hasAttr key def.value then
-                  [{ file = def.file; value = def.value.${key}; }]
+                  [{ inherit (def) file; value = def.value.${key}; }]
                 else
                   [ ]
               )
@@ -122,14 +122,14 @@ let
     {
       type = deferMerge;
     }
-  // (lib.optionalAttrs (base ? apply) { apply = base.apply; })
-  // (lib.optionalAttrs (base ? default) { default = base.default; })
-  // (lib.optionalAttrs (base ? defaultText) { defaultText = base.defaultText; })
-  // (lib.optionalAttrs (base ? example) { example = base.example; })
-  // (lib.optionalAttrs (base ? description) { description = base.description; })
-  // (lib.optionalAttrs (base ? relatedPackages) { relatedPackages = base.relatedPackages; })
-  // (lib.optionalAttrs (base ? visible) { visible = base.visible; })
-  // (lib.optionalAttrs (base ? readOnly) { readOnly = base.readOnly; });
+  // (lib.optionalAttrs (base ? apply) { inherit (base) apply; })
+  // (lib.optionalAttrs (base ? default) { inherit (base) default; })
+  // (lib.optionalAttrs (base ? defaultText) { inherit (base) defaultText; })
+  // (lib.optionalAttrs (base ? example) { inherit (base) example; })
+  // (lib.optionalAttrs (base ? description) { inherit (base) description; })
+  // (lib.optionalAttrs (base ? relatedPackages) { inherit (base) relatedPackages; })
+  // (lib.optionalAttrs (base ? visible) { inherit (base) visible; })
+  // (lib.optionalAttrs (base ? readOnly) { inherit (base) readOnly; });
 in
 {
   nixosSystems = { specialArgs ? { }, modules ? [ ] }: lib.genAttrs hosts

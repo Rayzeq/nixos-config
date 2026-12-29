@@ -1,4 +1,4 @@
-{ pkgs, config, ... }:
+{ pkgs, lib, config, ... }:
 let
   quickshell = pkgs.quickshell.stdenv.mkDerivation {
     inherit (pkgs.quickshell) version meta;
@@ -29,7 +29,7 @@ in
     activeConfig = "shell";
     configs.shell = pkgs.stdenv.mkDerivation {
       name = "shell";
-      src = ./.;
+      src = lib.cleanSource ./.;
       buildInputs = with pkgs; [
         rsync
         kdePackages.qtshadertools

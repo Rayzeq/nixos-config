@@ -8,7 +8,7 @@
     # Python
     (python3.withPackages (ppkgs: with ppkgs; [
       # commonly used, especially in throwaway scripts
-      requests
+      requests # nib: ignore[ambiguous-with]
     ]))
 
     # Rust

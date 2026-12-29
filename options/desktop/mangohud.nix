@@ -7,7 +7,7 @@ let
 
   settingsType =
     with types;
-    (oneOf [
+    oneOf [
       bool
       int
       float
@@ -17,7 +17,7 @@ let
         int
         str
       ]))
-    ]);
+    ];
 
   renderOption =
     option:
@@ -30,7 +30,7 @@ let
       list = lib.concatStringsSep "," (lib.forEach option (x: toString x));
     }.${builtins.typeOf option};
 
-  renderLine = k: v: (if lib.isBool v && v then k else "${k}=${renderOption v}");
+  renderLine = k: v: if lib.isBool v && v then k else "${k}=${renderOption v}";
   renderSettings =
     groups: lib.concatMapStringsSep "\n" (group: lib.concatStringsSep "\n" (lib.mapAttrsToList renderLine group)) groups + "\n";
 in

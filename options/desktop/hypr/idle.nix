@@ -105,9 +105,7 @@ in
     ] ++ (
       lib.mapAttrsToList
         (name: value:
-          if value != null then
-            { general."${builtins.replaceStrings ["-"] ["_"] name}_cmd" = value; }
-          else { }
+          lib.optionalAttrs (value != null) { general."${builtins.replaceStrings ["-"] ["_"] name}_cmd" = value; }
         )
         cfg.events
     ));

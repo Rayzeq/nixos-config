@@ -38,7 +38,7 @@ let
         '';
       };
       settings = mkOption {
-        type = jsonFormat.type;
+        inherit (jsonFormat) type;
         default = { };
         description = ''
           The plugin's settings.
@@ -96,7 +96,7 @@ in
     package = mkPackageOption pkgs "sublime4" { };
 
     settings = mkOption {
-      type = jsonFormat.type;
+      inherit (jsonFormat) type;
       default = { };
       example = literalExpression ''
         {
@@ -113,7 +113,7 @@ in
       default = null;
     };
     keymap = mkOption {
-      type = jsonFormat.type;
+      inherit (jsonFormat) type;
       default = [ ];
       example = ''
         [
@@ -131,7 +131,7 @@ in
       '';
     };
     build-systems = mkOption {
-      type = jsonFormat.type;
+      inherit (jsonFormat) type;
       default = { };
     };
     syntaxes = mkOption {

@@ -2,7 +2,7 @@
 let
   icons = "${pkgs.wleave}/share/wleave/icons";
 
-  background = config.globals.theme.overlay.background;
+  inherit (config.globals.theme.overlay) background;
   background-active = "rgba(176, 165, 255, ${toString background.a})";
   background-hover = "rgba(114, 211, 254, ${toString background.a})";
 
