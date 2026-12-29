@@ -97,21 +97,6 @@
         };
       }
     ];
-    snippets.nix-shell = {
-      content = ''
-        { pkgs ? import <nixpkgs> {} }:
-        pkgs.mkShell {
-          packages = with pkgs; [
-            $1
-          ];
-          shellHook = '''
-            $2
-          ''';
-        }
-      '';
-      tabTrigger = "shell";
-      scope = "source.nix";
-    };
     plugins = {
       ANSIescape = { };
       AutoFoldCode = { };
@@ -131,12 +116,6 @@
       LanguageServers = {
         managed = false;
         settings = {
-          nixd = {
-            enabled = true;
-            command = [ "${pkgs.nixd}/bin/nixd" ];
-            selector = "source.nix";
-            settings.nixd.formatting.command = [ "${pkgs.nixpkgs-fmt}/bin/nixpkgs-fmt" ];
-          };
           qmlls = {
             enabled = true;
             command = [ "${pkgs.kdePackages.qtdeclarative}/bin/qmlls" ];
