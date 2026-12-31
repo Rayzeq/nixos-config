@@ -1,4 +1,29 @@
-{ pkgs, config, ... }: {
+{ pkgs, config, ... }:
+let
+  cargoFlags = [
+    "-p"
+    "gml-parser"
+    "--bin"
+    "format"
+  ];
+  gml-format = pkgs.rustPlatform.buildRustPackage rec {
+    pname = "gml-format";
+    version = "447dabaa17365304946243fee32c4c8db78e0a32";
+
+    src = pkgs.fetchFromGitHub {
+      owner = "Rayzeq";
+      repo = "tryfol";
+      rev = version;
+      hash = "sha256-edo/ziIu2z9BjfV+YxWhy/YQfAndeon5uu2tLD0KWCU=";
+    };
+
+    cargoHash = "sha256-4wroCl82KeO9tVKO+9/o1EGXX2p8feI4JrWFdsBaWIg=";
+
+    cargoBuildFlags = cargoFlags;
+    cargoTestFlags = cargoFlags;
+  };
+in
+{
   sublime-text = {
     enable = true;
 
@@ -209,6 +234,16 @@
       };
       LSP-biome = { };
       LSP-lemminix = { };
+      Fmt.settings = {
+        rules = [
+          {
+            selector = "source.gml";
+            cmd = [ "${gml-format}/bin/format" ];
+            format_on_save = true;
+            merge_type = "diff";
+          }
+        ];
+      };
       # for continuing block comments
       DoxyDoxygen = { };
       Debugger = { };
