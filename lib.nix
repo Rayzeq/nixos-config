@@ -130,8 +130,15 @@ let
   // (lib.optionalAttrs (base ? relatedPackages) { inherit (base) relatedPackages; })
   // (lib.optionalAttrs (base ? visible) { inherit (base) visible; })
   // (lib.optionalAttrs (base ? readOnly) { inherit (base) readOnly; });
+
+  mkLib = pkgs: lib // {
+    import = importRecursive;
+    getOptions = getOptions pkgs;
+    defer = deferOption;
+  };
 in
 {
+  inherit mkLib;
   nixosSystems = { specialArgs ? { }, modules ? [ ] }: lib.genAttrs hosts
     (hostname: lib.nixosSystem {
       inherit specialArgs;
@@ -144,7 +151,7 @@ in
             evalConfig = username: hmConfig: lib.evalModules {
               specialArgs = {
                 inherit pkgs systemConfig hmConfig hostname username;
-                lib = lib // { import = importRecursive; getOptions = getOptions pkgs; defer = deferOption; };
+                lib = mkLib pkgs;
               } // specialArgs;
               modules = [
                 ({ config, ... }: {
