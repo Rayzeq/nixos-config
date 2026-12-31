@@ -209,6 +209,8 @@
       };
       LSP-biome = { };
       LSP-lemminix = { };
+      # for continuing block comments
+      DoxyDoxygen = { };
       Debugger = { };
       Nix = { };
       SublimeRandomCrap.repository = "https://github.com/facelessuser/SublimeRandomCrap";
